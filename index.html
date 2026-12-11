@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sombras de Neon — Edição Definitiva 13 Atos + Epílogo (V11) | Gemini Studios</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="cinema-container">
+        <!-- Tela inicial para liberar áudio e tela cheia -->
+        <div id="start-overlay">
+            <div class="badge-top">GEMINI STUDIOS • 16-BIT 2.5D • EDIÇÃO DEFINITIVA (13 ATOS + EPÍLOGO • V11)</div>
+            <h1>SOMBRAS DE NEON</h1>
+            <p>SUSPENSE POLICIAL NEO-NOIR</p>
+            <button id="btn-start">▶ INICIAR PROJEÇÃO EM TELA CHEIA</button>
+            <span class="hint">(Pressione [P] para pausar • ESC para sair da tela cheia)</span>
+        </div>
+
+        <!-- Botão flutuante de Pausa durante a exibição -->
+        <button id="btn-pause-hud" class="hidden" title="Pausar Projeção [P]">❚❚ PAUSA</button>
+
+        <!-- Botão de Pular Abertura (aparece após 4s do início da 20th Century Fox) -->
+        <button id="btn-skip-intro" class="hidden" title="Pular todos os vídeos de abertura">PULAR ABERTURA ⏭</button>
+
+        <!-- Menu de Pausa Funcional -->
+        <div id="pause-overlay" class="hidden">
+            <div class="pause-panel">
+                <div class="pause-badge">PROJEÇÃO PAUSADA</div>
+                <p id="pause-scene-info">Aguardando retomada...</p>
+                <div class="pause-actions">
+                    <button id="btn-resume" class="pause-btn primary">▶ CONTINUAR</button>
+                    <button id="btn-restart" class="pause-btn">↻ REINICIAR FILME</button>
+                    <button id="btn-home" class="pause-btn">⌂ TELA INICIAL</button>
+                </div>
+                <span class="pause-hint">Pressione [P] para continuar</span>
+            </div>
+        </div>
+
+        <!-- Player para os 3 vídeos de estúdio -->
+        <video id="intro-player" playsinline></video>
+        <div id="studio-fallback" class="hidden"></div>
+
+        <!-- Tela do Filme 16-Bit 2.5D (Resolução 640x480) -->
+        <canvas id="movie-canvas" width="640" height="480" class="hidden"></canvas>
+
+        <!-- Sistema de Legendas Dinâmicas -->
+        <div id="subtitle-box" class="hidden">
+            <span id="speaker-name"></span>
+            <p id="subtitle-text"></p>
+        </div>
+
+        <!-- Efeito sutil de monitor CRT 16-Bit e vinheta -->
+        <div class="crt-scanlines"></div>
+        <div class="crt-vignette"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
